@@ -1,0 +1,23 @@
+
+import time
+start_time=None
+end_time=None
+while True:
+    command=input("press the s key to start the countdown, for exit press the e key:\n").lower()
+    if command=="s":
+        start_time= time.time()
+        print("for stop press p:\n")
+    elif command=="p":
+        end_time=time.time()
+        if start_time is None:
+            print("the count hasn't started yet!!!")
+        else:
+            end_time=time.time()
+            elapsed=end_time-start_time
+            print(f"your time is:{elapsed:.2f}sec")
+            start_time=None
+    elif command=="e":
+        print("bye cutie")
+        break
+    else:
+        print(" the s key for start, the p key for end, the e key for exit is available!!!!!!")
